@@ -1,0 +1,21 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer controller silhouette -->
+    <path
+        android:fillColor="#1B2436"
+        android:strokeColor="#4DA3FF"
+        android:strokeWidth="2.5"
+        android:pathData="M34,38 L74,38 C82,38 87,44 89,54 L91,67 C92,73 87,78 81,77 C76,76 72,71 69,66 L39,66 C36,71 32,76 27,77 C21,78 16,73 17,67 L19,54 C21,44 26,38 34,38 Z" />
+    <!-- D-Pad -->
+    <path
+        android:fillColor="#EAF0FA"
+        android:pathData="M34,46 L38,46 L38,50 L42,50 L42,54 L38,54 L38,58 L34,58 L34,54 L30,54 L30,50 L34,50 Z" />
+    <!-- Face buttons -->
+    <path android:fillColor="#2ECC71" android:pathData="M72,56 m-2.6,0 a2.6,2.6 0 1,0 5.2,0 a2.6,2.6 0 1,0 -5.2,0" />
+    <path android:fillColor="#E74C3C" android:pathData="M78,51 m-2.6,0 a2.6,2.6 0 1,0 5.2,0 a2.6,2.6 0 1,0 -5.2,0" />
+    <path android:fillColor="#3498DB" android:pathData="M66,51 m-2.6,0 a2.6,2.6 0 1,0 5.2,0 a2.6,2.6 0 1,0 -5.2,0" />
+    <path android:fillColor="#F1C40F" android:pathData="M72,46 m-2.6,0 a2.6,2.6 0 1,0 5.2,0 a2.6,2.6 0 1,0 -5.2,0" />
+</vector>
