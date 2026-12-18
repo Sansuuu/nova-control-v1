@@ -19,8 +19,8 @@ from protocol import (
     ControllerState,
 )
 
-DISCOVER_REQUEST = b"NOVACONTROL_DISCOVER"
-ACK_PACKET = b"NCK1"
+DISCOVER_REQUEST = b"NOVARESTRAIN_DISCOVER"
+ACK_PACKET = b"NRK1"
 
 
 class VirtualGamepadBackend(Protocol):
@@ -43,7 +43,7 @@ class ServerMetrics:
 def build_discover_response() -> bytes:
     hostname = socket.gethostname() or "PC"
     os_name = platform.system() or "PC"
-    return f"NOVACONTROL_HERE|{hostname}|{os_name}".encode("utf-8")
+    return f"NOVARESTRAIN_HERE|{hostname}|{os_name}".encode("utf-8")
 
 
 class WindowsVGamepadBackend:
@@ -277,10 +277,10 @@ class LinuxEvdevBackend:
             ],
         }
         if normalized == ControllerMode.PLAYSTATION:
-            name = "NovaControl Virtual DualSense"
+            name = "NovaRestrain Virtual DualSense"
             vendor, product = 0x054C, 0x0CE6
         else:
-            name = "NovaControl Virtual Xbox 360"
+            name = "NovaRestrain Virtual Xbox 360"
             vendor, product = 0x045E, 0x028E
 
         try:
@@ -373,7 +373,7 @@ def create_backend(dry_run: bool = False) -> VirtualGamepadBackend:
     raise RuntimeError(f"Unsupported operating system: {system}")
 
 
-class NovaControlServer:
+class NovaRestrainServer:
     """Thread-safe controller receiver driving both CLI and Windows GUI app."""
 
     def __init__(
@@ -570,10 +570,10 @@ class NovaControlServer:
 
 
 def run_server(host: str, port: int, dry_run: bool = False, quiet: bool = False) -> None:
-    server = NovaControlServer(host=host, port=port, dry_run=dry_run, quiet=quiet)
+    server = NovaRestrainServer(host=host, port=port, dry_run=dry_run, quiet=quiet)
     server.start()
     print("=" * 60)
-    print("  NovaControl Virtual Gamepad Server")
+    print("  NovaRestrain Virtual Gamepad Server")
     print("=" * 60)
     print(f"  OS Detected : {platform.system()} ({platform.release()})")
     print(f"  PC Name     : {socket.gethostname()}")
@@ -591,7 +591,7 @@ def run_server(host: str, port: int, dry_run: bool = False, quiet: bool = False)
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="NovaControl low-latency virtual gamepad receiver"
+        description="NovaRestrain low-latency virtual gamepad receiver"
     )
     parser.add_argument("--host", default="0.0.0.0", help=argparse.SUPPRESS)
     parser.add_argument("--port", type=int, default=DEFAULT_PORT, help=argparse.SUPPRESS)

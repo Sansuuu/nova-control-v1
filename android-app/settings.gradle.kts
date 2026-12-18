@@ -20,5 +20,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "NovaControl"
+rootProject.name = "NovaRestrain"
 include(":app")

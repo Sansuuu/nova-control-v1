@@ -1,4 +1,4 @@
-package com.novacontrol.gamepad.protocol
+package com.novarestrain.gamepad.protocol
 
 import java.nio.ByteBuffer
 import java.nio.ByteOrder

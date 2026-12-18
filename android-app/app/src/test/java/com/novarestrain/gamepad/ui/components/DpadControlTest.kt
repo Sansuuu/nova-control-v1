@@ -1,6 +1,6 @@
-package com.novacontrol.gamepad.ui.components
+package com.novarestrain.gamepad.ui.components
 
-import com.novacontrol.gamepad.protocol.GamepadButtonBit
+import com.novarestrain.gamepad.protocol.GamepadButtonBit
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

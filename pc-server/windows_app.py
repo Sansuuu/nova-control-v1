@@ -1,4 +1,4 @@
-"""NovaControl PC — Consumer Windows desktop app for virtual gamepad hosting."""
+"""NovaRestrain PC — Consumer Windows desktop app for virtual gamepad hosting."""
 
 from __future__ import annotations
 
@@ -37,7 +37,7 @@ from PySide6.QtWidgets import (
 )
 
 from protocol import Button, ControllerMode, ControllerState
-from server import NovaControlServer, ServerMetrics
+from server import NovaRestrainServer, ServerMetrics
 
 VIGEMBUS_URL = "https://github.com/nefarius/ViGEmBus/releases/latest"
 
@@ -174,7 +174,7 @@ class ControllerVisualizer(QWidget):
             p.drawText(
                 QRectF(0, h - 24, w, 20),
                 Qt.AlignmentFlag.AlignCenter,
-                "Connect from NovaControl on your phone to see live controller inputs",
+                "Connect from NovaRestrain on your phone to see live controller inputs",
             )
 
     def _draw_trigger(
@@ -279,18 +279,18 @@ class ControllerVisualizer(QWidget):
             self._draw_circle_btn(p, bx, by, br, lbl, bool(btns & bit), col)
 
 
-class NovaControlWindow(QMainWindow):
+class NovaRestrainWindow(QMainWindow):
     log_signal = Signal(str)
 
     def __init__(self) -> None:
         super().__init__()
-        self.setWindowTitle("NovaControl PC")
+        self.setWindowTitle("NovaRestrain PC")
         self.setFixedSize(760, 500)
         self._app_icon = create_app_icon()
         self.setWindowIcon(self._app_icon)
 
         self._logs: deque[str] = deque(maxlen=40)
-        self._server: NovaControlServer | None = None
+        self._server: NovaRestrainServer | None = None
         self._quitting = False
 
         self.log_signal.connect(self._append_log)
@@ -354,7 +354,7 @@ class NovaControlWindow(QMainWindow):
         header = QHBoxLayout()
         title_col = QVBoxLayout()
         title_col.setSpacing(2)
-        title = QLabel("NovaControl PC")
+        title = QLabel("NovaRestrain PC")
         title.setFont(QFont("Segoe UI", 16, QFont.Weight.Bold))
         subtitle = QLabel("Virtual Xbox 360 & DualSense Receiver (Wi-Fi + USB)")
         subtitle.setStyleSheet("color: #8F9BB3; font-size: 12px;")
@@ -392,7 +392,7 @@ class NovaControlWindow(QMainWindow):
         pc_lbl = QLabel(f"PC Name: {os.environ.get('COMPUTERNAME', 'PC')}")
         pc_lbl.setFont(QFont("Segoe UI", 11, QFont.Weight.Bold))
         hint_lbl = QLabel(
-            "Open NovaControl on your phone, select Wi-Fi or USB Cable, and tap this PC name."
+            "Open NovaRestrain on your phone, select Wi-Fi or USB Cable, and tap this PC name."
         )
         hint_lbl.setStyleSheet("color: #8F9BB3; font-size: 11px;")
         pc_col.addWidget(pc_lbl)
@@ -420,7 +420,7 @@ class NovaControlWindow(QMainWindow):
     def _setup_tray(self) -> None:
         self._tray = QSystemTrayIcon(self._app_icon, self)
         menu = QMenu()
-        open_act = QAction("Open NovaControl", self)
+        open_act = QAction("Open NovaRestrain", self)
         open_act.triggered.connect(self._show_window)
         quit_act = QAction("Quit", self)
         quit_act.triggered.connect(self._quit_app)
@@ -429,7 +429,7 @@ class NovaControlWindow(QMainWindow):
         menu.addAction(quit_act)
         self._tray.setContextMenu(menu)
         self._tray.activated.connect(self._on_tray_activated)
-        self._tray.setToolTip("NovaControl PC — Virtual Gamepad Server")
+        self._tray.setToolTip("NovaRestrain PC — Virtual Gamepad Server")
         self._tray.show()
 
     def _show_window(self) -> None:
@@ -451,7 +451,7 @@ class NovaControlWindow(QMainWindow):
             event.ignore()
             self.hide()
             self._tray.showMessage(
-                "NovaControl PC",
+                "NovaRestrain PC",
                 "Still running in the system tray while you play.",
                 QSystemTrayIcon.MessageIcon.Information,
                 2000,
@@ -491,7 +491,7 @@ class NovaControlWindow(QMainWindow):
     def _start_server(self) -> None:
         if self._server is not None:
             return
-        srv = NovaControlServer(
+        srv = NovaRestrainServer(
             quiet=True,
             on_log=lambda m: self.log_signal.emit(m),
         )
@@ -562,7 +562,7 @@ class NovaControlWindow(QMainWindow):
 def main() -> int:
     app = QApplication(sys.argv)
     app.setQuitOnLastWindowClosed(False)
-    win = NovaControlWindow()
+    win = NovaRestrainWindow()
     win.show()
     return app.exec()
 

@@ -1,4 +1,4 @@
-package com.novacontrol.gamepad.ui.components
+package com.novarestrain.gamepad.ui.components
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Box
@@ -25,9 +25,9 @@ import androidx.compose.ui.input.pointer.changedToUpIgnoreConsumed
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.novacontrol.gamepad.protocol.GamepadButtonBit
-import com.novacontrol.gamepad.ui.haptics.rememberHapticController
-import com.novacontrol.gamepad.ui.theme.NovaColors
+import com.novarestrain.gamepad.protocol.GamepadButtonBit
+import com.novarestrain.gamepad.ui.haptics.rememberHapticController
+import com.novarestrain.gamepad.ui.theme.NovaColors
 import kotlin.math.atan2
 import kotlin.math.hypot
 

@@ -1,4 +1,4 @@
-package com.novacontrol.gamepad.ui.theme
+package com.novarestrain.gamepad.ui.theme
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
@@ -41,7 +41,7 @@ private val DarkColorScheme = darkColorScheme(
 )
 
 @Composable
-fun NovaControlTheme(content: @Composable () -> Unit) {
+fun NovaRestrainTheme(content: @Composable () -> Unit) {
     MaterialTheme(
         colorScheme = DarkColorScheme,
         content = content,

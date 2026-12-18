@@ -1,4 +1,4 @@
-package com.novacontrol.gamepad.ui.components
+package com.novarestrain.gamepad.ui.components
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -36,8 +36,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.novacontrol.gamepad.ui.haptics.rememberHapticController
-import com.novacontrol.gamepad.ui.theme.NovaColors
+import com.novarestrain.gamepad.ui.haptics.rememberHapticController
+import com.novarestrain.gamepad.ui.theme.NovaColors
 
 /**
  * Multi-touch gamepad button tracking active pointer IDs independently

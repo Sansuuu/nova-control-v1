@@ -1,4 +1,4 @@
-"""Unit and loopback verification tests for NovaControl pc-server."""
+"""Unit and loopback verification tests for NovaRestrain pc-server."""
 
 from __future__ import annotations
 
@@ -16,13 +16,13 @@ from protocol import (
     float_to_int16,
     float_to_uint8,
 )
-from server import DryRunBackend, NovaControlServer, build_discover_response
+from server import DryRunBackend, NovaRestrainServer, build_discover_response
 
 
 def test_discover_response_format() -> None:
     reply = build_discover_response().decode("utf-8")
     parts = reply.split("|")
-    assert parts[0] == "NOVACONTROL_HERE"
+    assert parts[0] == "NOVARESTRAIN_HERE"
     assert len(parts) == 3
     assert parts[1]
     assert parts[2]
@@ -118,8 +118,8 @@ def test_udp_loopback_with_dry_run_backend() -> None:
     assert received[2].lx == 2000
 
 
-def test_novacontrol_server_lifecycle() -> None:
-    srv = NovaControlServer(host="127.0.0.1", port=0, dry_run=True, quiet=True)
+def test_novarestrain_server_lifecycle() -> None:
+    srv = NovaRestrainServer(host="127.0.0.1", port=0, dry_run=True, quiet=True)
     # Bind port 0 via start(), check metrics, and stop cleanly
     srv.start()
     try:
@@ -136,5 +136,5 @@ if __name__ == "__main__":
     test_packet_layout_and_roundtrip()
     test_clamping_and_scaling()
     test_udp_loopback_with_dry_run_backend()
-    test_novacontrol_server_lifecycle()
+    test_novarestrain_server_lifecycle()
     print("All protocol and loopback tests passed.")

@@ -1,10 +1,10 @@
-package com.novacontrol.gamepad.network
+package com.novarestrain.gamepad.network
 
 import android.content.Context
 import android.net.wifi.WifiManager
-import com.novacontrol.gamepad.protocol.ControllerProtocol
-import com.novacontrol.gamepad.protocol.ControllerSnapshot
-import com.novacontrol.gamepad.protocol.ControllerState
+import com.novarestrain.gamepad.protocol.ControllerProtocol
+import com.novarestrain.gamepad.protocol.ControllerSnapshot
+import com.novarestrain.gamepad.protocol.ControllerState
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -96,7 +96,7 @@ class UdpControllerClient(
             context.applicationContext.getSystemService(Context.WIFI_SERVICE) as? WifiManager
         val multicastLock = if (transport == ConnectionTransport.WIFI) {
             runCatching {
-                wifiManager?.createMulticastLock("NovaControlDiscover")?.apply {
+                wifiManager?.createMulticastLock("NovaRestrainDiscover")?.apply {
                     setReferenceCounted(false)
                     acquire()
                 }
@@ -385,9 +385,9 @@ class UdpControllerClient(
     }
 
     companion object {
-        private const val DISCOVER_PROBE = "NOVACONTROL_DISCOVER"
-        private const val DISCOVER_PREFIX = "NOVACONTROL_HERE"
-        private const val ACK_REPLY = "NCK1"
+        private const val DISCOVER_PROBE = "NOVARESTRAIN_DISCOVER"
+        private const val DISCOVER_PREFIX = "NOVARESTRAIN_HERE"
+        private const val ACK_REPLY = "NRK1"
 
         internal fun isUsbInterfaceName(name: String): Boolean {
             val lower = name.lowercase()

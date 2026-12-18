@@ -1,4 +1,4 @@
-package com.novacontrol.gamepad.ui.haptics
+package com.novarestrain.gamepad.ui.haptics
 
 import android.content.Context
 import android.os.Build

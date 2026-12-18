@@ -1,4 +1,4 @@
-"""Shared binary UDP packet specification for NovaControl.
+"""Shared binary UDP packet specification for NovaRestrain.
 
 Packet layout (16 bytes, little-endian, struct format '<BIhhhhBBB'):
   Offset  Size  Type    Field     Range / Description

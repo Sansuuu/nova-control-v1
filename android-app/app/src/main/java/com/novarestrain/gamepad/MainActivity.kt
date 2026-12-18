@@ -1,4 +1,4 @@
-package com.novacontrol.gamepad
+package com.novarestrain.gamepad
 
 import android.os.Build
 import android.os.Bundle
@@ -18,16 +18,16 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
-import com.novacontrol.gamepad.data.ConnectionSettings
-import com.novacontrol.gamepad.data.SettingsRepository
-import com.novacontrol.gamepad.network.ConnectionStatus
-import com.novacontrol.gamepad.network.ConnectionTransport
-import com.novacontrol.gamepad.network.DiscoveredServer
-import com.novacontrol.gamepad.network.UdpControllerClient
-import com.novacontrol.gamepad.protocol.ControllerMode
-import com.novacontrol.gamepad.ui.screens.ConnectionScreen
-import com.novacontrol.gamepad.ui.screens.ControllerScreen
-import com.novacontrol.gamepad.ui.theme.NovaControlTheme
+import com.novarestrain.gamepad.data.ConnectionSettings
+import com.novarestrain.gamepad.data.SettingsRepository
+import com.novarestrain.gamepad.network.ConnectionStatus
+import com.novarestrain.gamepad.network.ConnectionTransport
+import com.novarestrain.gamepad.network.DiscoveredServer
+import com.novarestrain.gamepad.network.UdpControllerClient
+import com.novarestrain.gamepad.protocol.ControllerMode
+import com.novarestrain.gamepad.ui.screens.ConnectionScreen
+import com.novarestrain.gamepad.ui.screens.ControllerScreen
+import com.novarestrain.gamepad.ui.theme.NovaRestrainTheme
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
@@ -41,8 +41,8 @@ class MainActivity : ComponentActivity() {
         configureImmersiveLandscape()
 
         setContent {
-            NovaControlTheme {
-                NovaControlApp(
+            NovaRestrainTheme {
+                NovaRestrainApp(
                     settingsRepository = settingsRepository,
                     controllerClient = controllerClient,
                 )
@@ -83,7 +83,7 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-private fun NovaControlApp(
+private fun NovaRestrainApp(
     settingsRepository: SettingsRepository,
     controllerClient: UdpControllerClient,
 ) {

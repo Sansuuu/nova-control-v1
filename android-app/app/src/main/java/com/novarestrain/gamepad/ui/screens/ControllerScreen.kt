@@ -1,4 +1,4 @@
-package com.novacontrol.gamepad.ui.screens
+package com.novarestrain.gamepad.ui.screens
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -35,17 +35,17 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.novacontrol.gamepad.network.ConnectionStatus
-import com.novacontrol.gamepad.protocol.ControllerMode
-import com.novacontrol.gamepad.protocol.ControllerState
-import com.novacontrol.gamepad.protocol.GamepadButtonBit
-import com.novacontrol.gamepad.ui.components.DpadControl
-import com.novacontrol.gamepad.ui.components.GamepadButton
-import com.novacontrol.gamepad.ui.components.LabeledGamepadButton
-import com.novacontrol.gamepad.ui.components.PlayStationFaceSymbol
-import com.novacontrol.gamepad.ui.components.PsFaceShape
-import com.novacontrol.gamepad.ui.components.VirtualJoystick
-import com.novacontrol.gamepad.ui.theme.NovaColors
+import com.novarestrain.gamepad.network.ConnectionStatus
+import com.novarestrain.gamepad.protocol.ControllerMode
+import com.novarestrain.gamepad.protocol.ControllerState
+import com.novarestrain.gamepad.protocol.GamepadButtonBit
+import com.novarestrain.gamepad.ui.components.DpadControl
+import com.novarestrain.gamepad.ui.components.GamepadButton
+import com.novarestrain.gamepad.ui.components.LabeledGamepadButton
+import com.novarestrain.gamepad.ui.components.PlayStationFaceSymbol
+import com.novarestrain.gamepad.ui.components.PsFaceShape
+import com.novarestrain.gamepad.ui.components.VirtualJoystick
+import com.novarestrain.gamepad.ui.theme.NovaColors
 
 @Composable
 fun ControllerScreen(

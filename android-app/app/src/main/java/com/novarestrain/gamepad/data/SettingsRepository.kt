@@ -1,4 +1,4 @@
-package com.novacontrol.gamepad.data
+package com.novarestrain.gamepad.data
 
 import android.content.Context
 import androidx.datastore.core.DataStore
@@ -6,12 +6,12 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
-import com.novacontrol.gamepad.network.ConnectionTransport
-import com.novacontrol.gamepad.protocol.ControllerMode
+import com.novarestrain.gamepad.network.ConnectionTransport
+import com.novarestrain.gamepad.protocol.ControllerMode
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
-private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "novacontrol_settings")
+private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "novarestrain_settings")
 
 data class ConnectionSettings(
     val mode: ControllerMode = ControllerMode.XBOX_360,

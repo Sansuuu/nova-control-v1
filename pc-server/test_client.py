@@ -1,4 +1,4 @@
-"""Simulated controller test client for NovaControl pc-server."""
+"""Simulated controller test client for NovaRestrain pc-server."""
 
 from __future__ import annotations
 
@@ -91,7 +91,7 @@ def run_simulation(host: str, port: int, mode: int, duration: float) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Simulate Android controller packets to NovaControl server"
+        description="Simulate Android controller packets to NovaRestrain server"
     )
     parser.add_argument("--host", default="127.0.0.1", help="Server IP (default: 127.0.0.1)")
     parser.add_argument("--port", type=int, default=DEFAULT_PORT, help="UDP port (default: 5555)")

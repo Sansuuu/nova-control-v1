@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "com.novacontrol.gamepad"
+    namespace = "com.novarestrain.gamepad"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.novacontrol.gamepad"
+        applicationId = "com.novarestrain.gamepad"
         minSdk = 29
         targetSdk = 36
         versionCode = 1

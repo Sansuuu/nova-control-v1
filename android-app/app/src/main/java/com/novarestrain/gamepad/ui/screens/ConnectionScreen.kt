@@ -1,4 +1,4 @@
-package com.novacontrol.gamepad.ui.screens
+package com.novarestrain.gamepad.ui.screens
 
 import android.content.Intent
 import android.provider.Settings
@@ -45,11 +45,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.novacontrol.gamepad.network.ConnectionStatus
-import com.novacontrol.gamepad.network.ConnectionTransport
-import com.novacontrol.gamepad.network.DiscoveredServer
-import com.novacontrol.gamepad.protocol.ControllerMode
-import com.novacontrol.gamepad.ui.theme.NovaColors
+import com.novarestrain.gamepad.network.ConnectionStatus
+import com.novarestrain.gamepad.network.ConnectionTransport
+import com.novarestrain.gamepad.network.DiscoveredServer
+import com.novarestrain.gamepad.protocol.ControllerMode
+import com.novarestrain.gamepad.ui.theme.NovaColors
 
 @Composable
 fun ConnectionScreen(
@@ -117,7 +117,7 @@ fun ConnectionScreen(
                     }
                     Column {
                         Text(
-                            text = "NovaControl",
+                            text = "NovaRestrain",
                             color = NovaColors.TextPrimary,
                             fontSize = 22.sp,
                             fontWeight = FontWeight.Bold,
@@ -277,13 +277,13 @@ fun ConnectionScreen(
                             ) {
                                 Text(
                                     text = when {
-                                        isScanning -> "Searching for NovaControl PC server…"
+                                        isScanning -> "Searching for NovaRestrain PC server…"
                                         selectedTransport == ConnectionTransport.USB && !isUsbTetheringActive ->
                                             "Plug in your USB cable, enable USB Tethering, then tap Scan Again."
                                         selectedTransport == ConnectionTransport.USB ->
-                                            "USB link detected. Start NovaControl Server on your PC and tap Scan Again."
+                                            "USB link detected. Start NovaRestrain Server on your PC and tap Scan Again."
                                         else ->
-                                            "No PC found on this Wi-Fi yet. Ensure your PC and phone are on the same Wi-Fi with NovaControl Server running."
+                                            "No PC found on this Wi-Fi yet. Ensure your PC and phone are on the same Wi-Fi with NovaRestrain Server running."
                                     },
                                     color = NovaColors.TextSecondary,
                                     fontSize = 12.sp,

@@ -1,4 +1,4 @@
-package com.novacontrol.gamepad.network
+package com.novarestrain.gamepad.network
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -10,7 +10,7 @@ class UdpControllerClientTest {
     @Test
     fun parsesDiscoverReplyWithHostnameAndOs() {
         val parsed = UdpControllerClient.parseDiscoverReply(
-            msg = "NOVACONTROL_HERE|MY-GAMING-PC|Windows",
+            msg = "NOVARESTRAIN_HERE|MY-GAMING-PC|Windows",
             serverId = "udp:WIFI:test",
             transport = ConnectionTransport.WIFI,
         )

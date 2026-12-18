@@ -1,4 +1,4 @@
-package com.novacontrol.gamepad.protocol
+package com.novarestrain.gamepad.protocol
 
 import org.junit.Assert.assertEquals
 import org.junit.Test
